@@ -80,20 +80,9 @@ Copy the `http://127.0.0.1:8889/tree?...` URL from the output and paste it into 
 
 ## 5. Jupyter notebook
 
-Open ```QAOA_MaxCut_CUDAq.ipynb``` notebook and execute shells. While using CPU or GPU, adjust backend target, accordingly.
+Open ```VQE_workflow.ipynb``` notebook and execute shells. While using CPU or GPU, adjust backend target, accordingly.
 
 ```python
 cudaq.set_target("nvidia") #single-GPU
 cudaq.set_target("qpp-cpu") #CPU only, uses Q++ library for OpenMP parallelization
 ```
-
-## 6. Submit job using slurm script.
-
-We can simply submit job directly to the cluster, without using jupyter-notebook.
-
-```bash
-sbatch qaoa.job
-```
-One can change number of layers, graphs in maxcut.py script. `qaoa.job` is the job submission script. Finally, checkout result in slurm output (cq_....out).
-
-## 7. Experiment with different layers, different graphs, and different backends.
