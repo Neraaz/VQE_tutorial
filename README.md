@@ -78,6 +78,7 @@ jupyter-notebook --no-browser --ip=0.0.0.0 --port=8889
 
 Copy the `http://127.0.0.1:8889/tree?...` URL from the output and paste it into your **browser**.
 
+
 ## 5. Jupyter notebook
 
 Open ```VQE_workflow.ipynb``` notebook and execute shells. While using CPU or GPU, adjust backend target, accordingly.
@@ -86,3 +87,15 @@ Open ```VQE_workflow.ipynb``` notebook and execute shells. While using CPU or GP
 cudaq.set_target("nvidia") #single-GPU
 cudaq.set_target("qpp-cpu") #CPU only, uses Q++ library for OpenMP parallelization
 ```
+
+### Running the tutorial on Bridges-2 OnDemand (optional)
+
+You can also run this tutorial in a Jupyter Notebook through Bridges-2 OnDemand:
+
+1. Start an interactive Jupyter Notebook session in OnDemand by following the steps in the [Bridges-2 User Guide](https://www.psc.edu/resources/bridges-2/user-guide#jupyter-hub).
+
+2. When the session starts, open the tutorial notebook from the OnDemand Jupyter interface.
+
+3. If this is your first time, run the first few cells of the notebook with the default **Python 3** kernel. They create the CUDA-Q Jupyter kernels from the container (`cuda-quantum.sif`). You only need to do this once. Then refresh the browser page so Jupyter picks up the new kernels.
+
+4. Go to **Kernel → Change Kernel** and select **Python (CUDA-Q CPU)** or **Python (CUDA-Q GPU)**. Use the GPU kernel only in a session on a GPU partition.
